@@ -1,0 +1,33 @@
+{
+  "source": "https://database.lichess.org/#puzzles",
+  "input": "lichess_db_puzzle.csv.zst",
+  "input_sha256": "5ca83388981ff2f480ebc2e18f532bef820ec89312ec0583cd5c19a9d52ef12a",
+  "license": "CC0",
+  "processing": [
+    "src/preppuzz.py",
+    "src/puzzle_main.cc",
+    "src/records.py"
+  ],
+  "outputs": {
+    "data/tactic_train.bin": {
+      "bytes": 717455232,
+      "sha256": "04b08ad24f1d32f869cdfd7889612a34e1829d3f2493d6a7d1a7bdfde1c2c321"
+    },
+    "holdout/tactic_test.bin": {
+      "bytes": 22828416,
+      "sha256": "03f4b7d036e956215c2e5fad5dadad800c145af6a54188f8494814ba9d56360e"
+    },
+    "holdout/tactic_test.jsonl": {
+      "bytes": 3000740,
+      "sha256": "2e4316fd8d6fa15de7da2e7866546d89c8450c41d0b7d2050f43ae4eab77bc89"
+    },
+    "holdout/tactic_val.bin": {
+      "bytes": 22899552,
+      "sha256": "6aee6af797739c291864a2182c5af79f141e80f3951a0077deaec0d493c07cb1"
+    },
+    "holdout/tactic_val.jsonl": {
+      "bytes": 3013101,
+      "sha256": "224dda5b6b6d07d2492acf4e679e15525ff060617ef63ddb5f7a3a3b4d64193e"
+    }
+  }
+}

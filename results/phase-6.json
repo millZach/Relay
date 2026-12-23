@@ -1,0 +1,76 @@
+{
+  "split": "development",
+  "selection_rule": "minimum development policy CE + 1.5 WDL CE + 0.3 expected-value MSE",
+  "used_sealed_test": false,
+  "selected": "late",
+  "game_positions": 40767,
+  "games": 737,
+  "puzzle_positions": 18349,
+  "results": [
+    {
+      "label": "late",
+      "sha256": "d22cd52d309364ced5151dd7d6ad1e652ec3dbb6af81bcb02045bcdecbcd2ea5",
+      "score": 2.616244881597347,
+      "ce": 1.6614566778712234,
+      "wdl_ce": 0.6265637829946316,
+      "expected_mse": 0.04980843078058867,
+      "game_top1": 0.4987122,
+      "puzzle_top1": 0.7393318,
+      "positions": 40767,
+      "games": 737,
+      "presentations": 483520000
+    },
+    {
+      "label": "final",
+      "sha256": "002ce1ead3f93d06521d8b2f428b855ef410e93fd0a9faeed7c228510b38d0d6",
+      "score": 2.617304666685315,
+      "ce": 1.6621696960806227,
+      "wdl_ce": 0.6267767870944106,
+      "expected_mse": 0.04989929987692008,
+      "game_top1": 0.4989575,
+      "puzzle_top1": 0.7361164,
+      "positions": 40767,
+      "games": 737,
+      "presentations": 483520000
+    },
+    {
+      "label": "p5",
+      "sha256": "33ba7ba6228dee8091ef3f44e20570f5437c02c50dd16f3abaea43350289bb4d",
+      "score": 2.663695007851213,
+      "ce": 1.7005251270200439,
+      "wdl_ce": 0.6316186636646006,
+      "expected_mse": 0.05247295111422735,
+      "game_top1": 0.4851473,
+      "puzzle_top1": 0.7156248,
+      "positions": 40767,
+      "games": 737,
+      "presentations": 356800000
+    },
+    {
+      "label": "p4",
+      "sha256": "4b7f974fa17a6736ec996dbdae8827990e3153355f9302cf3a69f39d16a3a882",
+      "score": 2.6679977315277563,
+      "ce": 1.7044435436373082,
+      "wdl_ce": 0.631824519406518,
+      "expected_mse": 0.05272469593557082,
+      "game_top1": 0.4857605,
+      "puzzle_top1": 0.7134994,
+      "positions": 40767,
+      "games": 737,
+      "presentations": 309280000
+    },
+    {
+      "label": "film",
+      "sha256": "b2280f72fd872cb434fb24dc4f7cc7016500c76d6bbf660ab540df8218bf2481",
+      "score": 2.7031612455940772,
+      "ce": 1.7269106659855282,
+      "wdl_ce": 0.6395783861174498,
+      "expected_mse": 0.05627666810791403,
+      "game_top1": 0.4770525,
+      "puzzle_top1": 0.6984577,
+      "positions": 40767,
+      "games": 737,
+      "presentations": 198400000
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "out": "models/relay",
+  "seed": 15092026,
+  "arch": {
+    "width": 128,
+    "depth": 10,
+    "excite": 32,
+    "value_channels": 32,
+    "hidden": 128
+  },
+  "block_batches": 80,
+  "batch": 512,
+  "optimizer": "AdamW",
+  "lr": 0.0022,
+  "warmup": 1500,
+  "steps": 68000,
+  "weight_decay": 0.015,
+  "ema_alpha": 0.007,
+  "eval_every": 2000,
+  "val_count": 12288,
+  "paths": [
+    "data/train137.bin",
+    "data/train39.bin",
+    "data/train187.bin",
+    "data/train117.bin",
+    "data/train61.bin",
+    "data/train212.bin"
+  ]
+}

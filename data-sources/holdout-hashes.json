@@ -1,0 +1,17 @@
+{
+  "holdout/blocked.npy": "a7eb534dbe34228f3a50f850be7079dd0fbe79a3cd2e413cc1cd2c6d15e930b4",
+  "holdout/games.npy": "aca3d23f76eed3880fa5fd151a064f04fd88b976728ff9fa3bb764675a48522a",
+  "holdout/mirror_blocked.npy": "c1c35dfd9ca8b39a2e2ca5d7fb90c34ff7040ffffae271e95e43ade07cb184eb",
+  "holdout/select_tactic_test.npy": "9c13d3176357621ff92c46ca4302e70a1b1969f1f8800eea6df4202ce69c48eb",
+  "holdout/select_tactic_val.npy": "d53b7017d70dff922ffe0a8872793f028afb5c086a83d39226553f020d33c2f1",
+  "holdout/select_test.npy": "a72c09de40d97a4c02bf3a61d426c5844a909a161a4578b021a0755c776a9942",
+  "holdout/select_val.npy": "928987acaefaa9f1671f23cca9f1341c2bd541d1863bc569f03548764759726c",
+  "holdout/tactic_test.bin": "03f4b7d036e956215c2e5fad5dadad800c145af6a54188f8494814ba9d56360e",
+  "holdout/tactic_test.jsonl": "2e4316fd8d6fa15de7da2e7866546d89c8450c41d0b7d2050f43ae4eab77bc89",
+  "holdout/tactic_val.bin": "6aee6af797739c291864a2182c5af79f141e80f3951a0077deaec0d493c07cb1",
+  "holdout/tactic_val.jsonl": "224dda5b6b6d07d2492acf4e679e15525ff060617ef63ddb5f7a3a3b4d64193e",
+  "holdout/test.bin": "6d359010464a32dda985435bf50467b71ea76d13dcee7c5d5797191057574e6f",
+  "holdout/test.bin.value": "6812121e9c4d3b337cbb3a478bebf58f3bb8cc8f75e6fd6aaaf85b7b34f10158",
+  "holdout/val.bin": "e886b541deb16182e751d8c014b1dd93c70f7f62cd11715e2ece8a06d6b2ed80",
+  "holdout/val.bin.value": "0689a2670f78280f0c7a5865ddd8fc0421ea06ac047ec684209de76a93d269f1"
+}

@@ -1,0 +1,49 @@
+# Training Relay
+
+## Scope
+
+This tree supports initial training from a random seed and contains the model, training loop and recorded settings for later stages. The playing file is an inference export. It cannot restore optimizer moments or the exact point in a shuffled training stream. The historical later stages also need saved parent states, puzzle files and the recorded order of the available game blocks. Those large run artifacts are outside Git. Starting the initial course will produce a new run.
+
+## Set up
+
+Use a fresh Linux environment with Python 3.12 and a PyTorch build for your GPU. For the small CPU tests, install PyTorch from the CPU wheel index instead. Run the commands at the repository root.
+
+```sh
+python -m pip install torch
+python -m pip install -r requirements.txt
+python tools/bootstrap.py
+python -m unittest discover -s tests -p "test_network.py"
+python tools/fetch_games.py --foundation --plan
+```
+
+The bootstrap checks a pinned upstream archive, prepares the two policy maps and generates the protobuf module. It needs no chess weights. The plan lists the size of the 13 initial archives. Allow extra space for decoded rows, value labels, optimizer snapshots and the evaluation split.
+
+## Prepare the first course
+
+```sh
+python tools/fetch_games.py --foundation
+python src/prepare.py 223
+python src/values.py 223
+python src/prepare.py 137 39 187 117 61 212 103 159 194 82 123 217
+python src/values.py 137 39 187 117 61 212 103 159 194 82 123 217
+```
+
+Prepare archive 223 first. Its game identities and position keys define exclusions for training. The converter reads version 7 records, checks move indices and search visits, samples positions and saves a sparse list of moves. Each 1,248-byte row has a matching six-value sidecar. Additional archives enter after the first epoch. The [holdout protocol](../data-sources/holdout-protocol.json) records the stricter symmetry exclusions used for later selection.
+
+## Initialize, train and export
+
+```sh
+python src/relay.py init src/relay.json
+CUDA_VISIBLE_DEVICES=0 python src/trainrelay.py src/relay.json --seconds 315
+python src/relay.py export models/relay/best.pt models/relay/Relay.pb.gz
+```
+
+Run initialization once per new directory. The trainer compares the initial state to a reconstruction from seed 15092026. It expects one visible NVIDIA GPU and checks memory through `nvidia-smi`. Repeat the training command to continue from `last.pt`. Export after a nonzero validation step has written `best.pt`. The time limit is checked between batches. Saving and validation require extra time.
+
+## What changed later
+
+The later courses add puzzle examples, shuffled compressed blocks and a larger residual tower. The [phase 6 config](../src/stage6.json) preserves the recorded counters and learning rates. Model expansion duplicates channels, divides outgoing weights among their copies and inserts identity blocks. [The CPU growth test](../tests/test_network.py) checks both output heads.
+
+For the public playing file, average the exponential moving averages at steps 854,000, 884,000 and 914,000. Candidates were selected by minimizing game policy cross-entropy plus 1.5 times WDL cross-entropy plus 0.3 times expected-value mean squared error. Puzzle accuracy is reported separately. Keep the sealed test split out of selection.
+
+The two functions in [pairs.py](../src/pairs.py) compare the right move to a specific alternative on each of two related boards. The joint loss puts more gradient on the lower margin. The independent comparison matches its gradient when both margins are zero. They are experimental objectives.
