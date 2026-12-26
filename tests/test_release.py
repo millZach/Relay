@@ -28,11 +28,38 @@ class ReleaseTests(unittest.TestCase):
                 bytes.fromhex("0dc0010000")
             )
         )
+        record = read(info["training_record"])
+        self.assertEqual(info["phase"], 14)
+        self.assertEqual(record["sha256"], digest)
+        self.assertEqual(info["averaged_ema_steps"], [info["step"]])
+        for field in ("phase", "step", "presentations", "puzzle_presentations"):
+            self.assertEqual(info[field], record[field])
+        parent, course = record["parent"], record["continuation"]
+        steps = course["steps"]
+        self.assertEqual(info["step"], parent["step"] + steps)
+        puzzles = course["puzzles_per_step"]
+        self.assertEqual(
+            info["puzzle_presentations"], parent["puzzle_presentations"] + steps * puzzles
+        )
+        self.assertEqual(
+            info["presentations"],
+            parent["presentations"] + steps * (course["game_positions_per_step"] + puzzles),
+        )
+        self.assertTrue(record["development_only"])
+        self.assertEqual(
+            {row["source"]: sum(f["games"] for f in row["files"])
+             for row in record["development"]},
+            {"K2": 13324, "Test91": 5546},
+        )
+
+    def test_historical_selection(self):
+        info = read("networks/phase-6.json")
+        self.assertEqual(info["phase"], 6)
         results = read("results/phase-6.json")
         self.assertFalse(results["used_sealed_test"])
         best = min(results["results"], key=lambda x: x["score"])
         self.assertEqual(best["label"], results["selected"])
-        self.assertEqual(best["sha256"], digest)
+        self.assertEqual(best["sha256"], info["sha256"])
         self.assertEqual(best["presentations"], info["presentations"])
         for row in results["results"]:
             self.assertAlmostEqual(
@@ -49,7 +76,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertIsNone(chess.pgn.read_game(stream))
         self.assertFalse(game.errors)
         self.assertEqual(
-            game.headers["RelaySHA256"], read("networks/model.json")["sha256"]
+            game.headers["RelaySHA256"], read("networks/phase-6.json")["sha256"]
         )
         board = game.board()
         self.assertEqual(board.fen(), chess.STARTING_FEN)

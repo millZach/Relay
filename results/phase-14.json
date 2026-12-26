@@ -1,0 +1,77 @@
+{
+  "phase": 14,
+  "step": 2690400,
+  "presentations": 1421459200,
+  "puzzle_presentations": 43974400,
+  "sha256": "f56c66fff3c61e57fd9d2481d50b633cffbb08889090050323e3ee9e808d6419",
+  "export": "Single exponential moving average at the final step",
+  "parent": {
+    "step": 2682400,
+    "presentations": 1417235200,
+    "puzzle_presentations": 43846400
+  },
+  "continuation": {
+    "steps": 8000,
+    "game_positions_per_step": 512,
+    "puzzles_per_step": 16,
+    "game_source": "K2 hybrid",
+    "shuffle_seed": 67148601,
+    "optimizer": "AdamW",
+    "peak_learning_rate": 4e-06,
+    "end_learning_rate": 2.5e-06,
+    "warmup_steps": 800,
+    "weight_decay": 0.015,
+    "ema_alpha": 0.002
+  },
+  "development_only": true,
+  "measured_on": "Training checkpoint EMA before Linear16 export, with no search",
+  "weighting": "Positions averaged within a game, games within a file, then equal weight for the two files per source",
+  "development": [
+    {
+      "source": "K2",
+      "files": [
+        {
+          "games": 6618,
+          "positions": 476474
+        },
+        {
+          "games": 6706,
+          "positions": 484253
+        }
+      ],
+      "parent": {
+        "move_cross_entropy": 1.764811832,
+        "outcome_brier": 0.383909121,
+        "top1_agreement": 0.552380561
+      },
+      "candidate": {
+        "move_cross_entropy": 1.761792436,
+        "outcome_brier": 0.382058666,
+        "top1_agreement": 0.553366319
+      }
+    },
+    {
+      "source": "Test91",
+      "files": [
+        {
+          "games": 2966,
+          "positions": 24576
+        },
+        {
+          "games": 2580,
+          "positions": 24576
+        }
+      ],
+      "parent": {
+        "move_cross_entropy": 1.881802532,
+        "outcome_brier": 0.393098384,
+        "top1_agreement": 0.546927254
+      },
+      "candidate": {
+        "move_cross_entropy": 1.878675171,
+        "outcome_brier": 0.39254672,
+        "top1_agreement": 0.548134369
+      }
+    }
+  ]
+}

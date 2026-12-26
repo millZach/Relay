@@ -1,8 +1,10 @@
 # Relay
 
-Relay is a chess network trained from random weights. It learns which moves to consider and how likely each side is to win. [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the search. Stockfish 19 is the opponent.
+Relay is a chess network trained from random weights. It learns which moves to consider and how likely each side is to win. [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the search.
 
-**[Download the playing file](https://github.com/millZach/Relay/raw/refs/heads/main/networks/Relay.pb.gz)** · [Replay the game](games/relay-6-vs-stockfish-19.pgn) · [Train a network](docs/training.md) · [Check the evidence](results/phase-6.json)
+**[Download Relay](https://github.com/millZach/Relay/raw/refs/heads/main/networks/Relay.pb.gz)** · [Model card](networks/model.json) · [Training record](results/phase-14.json) · [Train a network](docs/training.md)
+
+The current Phase 14 network has **46,769,811 parameters** in a 24-block tower with 320 channels. It reached 2,690,400 updates and **1,421,459,200 training examples**, including 43,974,400 puzzle examples. These counts include repeat appearances of the same position.
 
 ## Play
 
@@ -17,7 +19,20 @@ python tools/play.py --lc0 /path/to/lc0 --smoke
 
 Use `--backend` to override the smoke test's `blas` default. Without `--smoke`, the launcher passes UCI input and output through to Lc0. The [model card](networks/model.json) gives the seed, architecture, training count and SHA-256.
 
-## How much did it learn?
+## What changed in Phase 14?
+
+The [last 8,000 updates](results/phase-14.json) used 4,096,000 K2 game positions and 128,000 puzzles. Here is how often the network's first choice matched the recorded best move before search. The parent is the checkpoint immediately before those updates.
+
+| Development source | Games | Parent | Phase 14 |
+| --- | ---: | ---: | ---: |
+| K2 | 13,324 | 55.24% | 55.34% |
+| Test91 | 5,546 | 54.69% | 54.81% |
+
+The evaluation used moving-average weights before export. We averaged positions within each game, games within each file and the two files within each source. These positions helped select the model. The small changes in agreement do not establish an Elo gain.
+
+## Earlier results from Phase 6
+
+The [Phase 6 playing file](https://raw.githubusercontent.com/millZach/Relay/c099df26997e035f72a67e5053c270ed8b3e1437/networks/Relay.pb.gz), its [model card](networks/phase-6.json), [selection results](results/phase-6.json) and the following game belong to an earlier release. Its development positions and scoring procedure differ from the Phase 14 comparison.
 
 Phase 6 combines three late moving-average checkpoints. It has **11,180,787 parameters**. Training used 483,520,000 position presentations, including repeats. The original film network had 3,716,051 parameters.
 
@@ -28,12 +43,12 @@ Phase 6 combines three late moving-average checkpoints. It has **11,180,787 para
 
 The measure is exact first-choice agreement with each recorded target before search. Relay gained 883 correct game moves and 750 puzzle moves. A paired bootstrap gives 95% intervals of +1.83 to +2.51 percentage points on games and +3.52 to +4.64 on puzzles. Run `python tools/compare.py` with NumPy to reproduce them from the [group counts](results/paired-counts.json). Each draw resamples whole games or individual puzzles. These intervals describe the sampled positions. Model selection used this same development set, and the estimates exclude variation across training runs.
 
-**Stockfish won the [unassisted game](games/relay-6-vs-stockfish-19.pgn) with 64...Qda4#.** Relay had White. Both engines played from the initial position. Lc0 was asked for 1,800 nodes per move and Stockfish for 350,000. The engines count nodes differently. This single game gives neither an Elo estimate nor an equal-time comparison.
+**Stockfish 19 won the [Phase 6 game](games/relay-6-vs-stockfish-19.pgn) with 64...Qda4#.** Relay had White. Both engines played from the initial position. Lc0 was asked for 1,800 nodes per move and Stockfish for 350,000. The engines count nodes differently. This single game gives neither an Elo estimate nor an equal-time comparison.
 
 ## What is here
 
 - [Network and export](src/relay.py) with a residual convolutional tower, squeeze-and-excitation blocks, a legal-move policy and win/draw/loss probabilities.
 - [Training](src/trainrelay.py), [continuation](src/continue_train.py), [function-preserving expansion](src/grow.py) and [experimental paired losses](src/pairs.py).
-- [Data manifest](data-sources/cleanvisits.json), [selection results](results/phase-6.json), the playable network and the exact game it played.
+- [Early data manifest](data-sources/cleanvisits.json), [current weights](networks/Relay.pb.gz) and [development measurements](results/phase-14.json).
 
 The original initialization used no pretrained chess weights. Training is supervised using search records from Leela Chess Zero contributors and puzzles from Lichess. Credit and terms are in [SOURCES.md](SOURCES.md). This is an independent project.

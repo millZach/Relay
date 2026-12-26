@@ -44,6 +44,14 @@ Run initialization once per new directory. The trainer compares the initial stat
 
 The later courses add puzzle examples, shuffled compressed blocks and a larger residual tower. The [phase 6 config](../src/stage6.json) preserves the recorded counters and learning rates. Model expansion duplicates channels, divides outgoing weights among their copies and inserts identity blocks. [The CPU growth test](../tests/test_network.py) checks both output heads.
 
-For the public playing file, average the exponential moving averages at steps 854,000, 884,000 and 914,000. Candidates were selected by minimizing game policy cross-entropy plus 1.5 times WDL cross-entropy plus 0.3 times expected-value mean squared error. Puzzle accuracy is reported separately. Keep the sealed test split out of selection.
+The [Phase 6 playing file](../networks/phase-6.json) combined the exponential moving averages at steps 854,000, 884,000 and 914,000. Candidates were selected by minimizing game policy cross-entropy plus 1.5 times WDL cross-entropy plus 0.3 times expected-value mean squared error. Puzzle accuracy is reported separately. Keep the sealed test split out of selection.
 
 The two functions in [pairs.py](../src/pairs.py) compare the right move to a specific alternative on each of two related boards. The joint loss puts more gradient on the lower margin. The independent comparison matches its gradient when both margins are zero. They are experimental objectives.
+
+## Current playing file
+
+[Phase 14](../networks/model.json) exports a single exponential moving average at step 2,690,400 in Lc0 Linear16 format. Its tower has 24 residual blocks of width 320. The network grew from Relay's original randomly initialized training run. The initial seed and the shuffle seed for the final stage serve different purposes.
+
+The [continuation record](../results/phase-14.json) gives the parent counters, the optimizer settings for the last 8,000 updates and the measurements on two development sources. Each update drew 512 game positions from K2 hybrid and 16 puzzle positions. We used AdamW and an exponential moving average with a coefficient of 0.002 on the new weights. Reproducing this final continuation requires the saved parent optimizer state and ordered training blocks.
+
+The development measurements use the moving average before quantization, without search. Move cross-entropy measures agreement with the recorded move distribution. Outcome Brier error sums squared errors over win, draw and loss. Lower is better for both. First-choice agreement counts exact matches to the recorded best move. We used these games during development, so the measurements do not estimate playing strength against an opponent.
