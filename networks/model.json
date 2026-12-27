@@ -1,10 +1,10 @@
 {
   "name": "Relay",
   "phase": 14,
-  "sha256": "f56c66fff3c61e57fd9d2481d50b633cffbb08889090050323e3ee9e808d6419",
-  "bytes": 85870907,
-  "step": 2690400,
-  "presentations": 1421459200,
+  "sha256": "bcbb15759768858b74da6aa76512a6f4aabe4d29d855817b1b5381f0f65b468b",
+  "bytes": 85858820,
+  "step": 2828640,
+  "presentations": 1492238080,
   "puzzle_presentations": 43974400,
   "parameters": 46769811,
   "architecture": {
@@ -17,9 +17,11 @@
   "initialized_from": "random",
   "seed": 15092026,
   "averaged_ema_steps": [
-    2690400
+    2828640
   ],
   "format": "Lc0 Linear16",
   "weights_training_data": "Leela Chess Zero contributors (ODbL 1.0, DbCL 1.0) and Lichess contributors (CC0). See SOURCES.md.",
-  "training_record": "results/phase-14.json"
+  "training_record": "results/new-big.json",
+  "release": "New Big",
+  "checkpoint": "tr24a"
 }

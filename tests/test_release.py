@@ -32,6 +32,29 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(info["phase"], 14)
         self.assertEqual(record["sha256"], digest)
         self.assertEqual(info["averaged_ema_steps"], [info["step"]])
+        previous = read("networks/phase-14.json")
+        self.assertEqual(previous["architecture"], info["architecture"])
+        self.assertEqual(previous["parameters"], info["parameters"])
+        for field in ("sha256", "step", "presentations", "puzzle_presentations"):
+            self.assertEqual(previous[field], record["parent"][field])
+        self.check_continuation(info, record)
+
+        course = record["continuation"]
+        step = previous["step"]
+        count = previous["presentations"]
+        for stage in course["stages"]:
+            batch = stage["k2_per_step"] + stage["test91_per_step"]
+            self.assertEqual(batch, course["game_positions_per_step"])
+            step += stage["steps"]
+            count += stage["steps"] * batch
+            self.assertEqual(
+                (step, count), (stage["end_step"], stage["end_presentations"])
+            )
+        self.assertEqual((step, count), (info["step"], info["presentations"]))
+        self.assertEqual(course["stages"][-1]["checkpoint"], info["checkpoint"])
+        self.assertEqual(record["checkpoint"], info["checkpoint"])
+
+    def check_continuation(self, info, record):
         for field in ("phase", "step", "presentations", "puzzle_presentations"):
             self.assertEqual(info[field], record[field])
         parent, course = record["parent"], record["continuation"]
@@ -45,6 +68,14 @@ class ReleaseTests(unittest.TestCase):
             info["presentations"],
             parent["presentations"] + steps * (course["game_positions_per_step"] + puzzles),
         )
+
+    def test_previous_phase_14_release(self):
+        info = read("networks/phase-14.json")
+        record = read(info["training_record"])
+        self.assertEqual(info["phase"], 14)
+        self.assertEqual(record["sha256"], info["sha256"])
+        self.assertEqual(info["averaged_ema_steps"], [info["step"]])
+        self.check_continuation(info, record)
         self.assertTrue(record["development_only"])
         self.assertEqual(
             {row["source"]: sum(f["games"] for f in row["files"])

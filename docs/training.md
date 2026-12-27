@@ -50,7 +50,13 @@ The two functions in [pairs.py](../src/pairs.py) compare the right move to a spe
 
 ## Current playing file
 
-[Phase 14](../networks/model.json) exports a single exponential moving average at step 2,690,400 in Lc0 Linear16 format. Its tower has 24 residual blocks of width 320. The network grew from Relay's original randomly initialized training run. The initial seed and the shuffle seed for the final stage serve different purposes.
+[New Big](../networks/model.json) exports a single exponential moving average at step 2,828,640 in Lc0 Linear16 format. Its tower has 24 residual blocks of width 320. The network grew from Relay's original randomly initialized training run. The initialization seed and the shuffle seeds for the two latest stages serve different purposes.
+
+The [New Big record](../results/new-big.json) follows the same model through two further training stages. The first used 384 K2 hybrid and 128 Test91 positions per update for 76,800 updates. The second used 256 positions from each source for 61,440 updates. These counts include repeated exposures. Each stage started from the previous moving average with a fresh AdamW optimizer. The public playing file does not include the training state or the ordered data blocks.
+
+## Previous Phase 14 release
+
+The [previous playing file](../networks/phase-14.json) came from step 2,690,400.
 
 The [continuation record](../results/phase-14.json) gives the parent counters, the optimizer settings for the last 8,000 updates and the measurements on two development sources. Each update drew 512 game positions from K2 hybrid and 16 puzzle positions. We used AdamW and an exponential moving average with a coefficient of 0.002 on the new weights. Reproducing this final continuation requires the saved parent optimizer state and ordered training blocks.
 

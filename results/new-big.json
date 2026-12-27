@@ -1,0 +1,46 @@
+{
+  "phase": 14,
+  "checkpoint": "tr24a",
+  "step": 2828640,
+  "presentations": 1492238080,
+  "puzzle_presentations": 43974400,
+  "sha256": "bcbb15759768858b74da6aa76512a6f4aabe4d29d855817b1b5381f0f65b468b",
+  "export": "Single exponential moving average at the final step",
+  "parent": {
+    "step": 2690400,
+    "presentations": 1421459200,
+    "puzzle_presentations": 43974400,
+    "sha256": "f56c66fff3c61e57fd9d2481d50b633cffbb08889090050323e3ee9e808d6419"
+  },
+  "continuation": {
+    "steps": 138240,
+    "game_positions_per_step": 512,
+    "puzzles_per_step": 0,
+    "optimizer": "AdamW",
+    "warmup_steps_per_stage": 800,
+    "learning_rate_decay": "cosine",
+    "peak_learning_rate": 4e-06,
+    "end_learning_rate": 6e-07,
+    "weight_decay": 0.01,
+    "stages": [
+      {
+        "checkpoint": "du24a",
+        "steps": 76800,
+        "shuffle_seed": 67270129,
+        "k2_per_step": 384,
+        "test91_per_step": 128,
+        "end_step": 2767200,
+        "end_presentations": 1460780800
+      },
+      {
+        "checkpoint": "tr24a",
+        "steps": 61440,
+        "shuffle_seed": 67270158,
+        "k2_per_step": 256,
+        "test91_per_step": 256,
+        "end_step": 2828640,
+        "end_presentations": 1492238080
+      }
+    ]
+  }
+}

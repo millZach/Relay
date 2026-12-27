@@ -2,9 +2,11 @@
 
 Relay is a chess network trained from random weights. It learns which moves to consider and how likely each side is to win. [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the search.
 
-**[Download Relay](https://github.com/millZach/Relay/raw/refs/heads/main/networks/Relay.pb.gz)** · [Model card](networks/model.json) · [Training record](results/phase-14.json) · [Train a network](docs/training.md)
+**[Download Relay · New Big](https://github.com/millZach/Relay/raw/refs/heads/main/networks/Relay.pb.gz)** · [Model card](networks/model.json) · [Training record](results/new-big.json) · [Train a network](docs/training.md)
 
-The current Phase 14 network has **46,769,811 parameters** in a 24-block tower with 320 channels. It reached 2,690,400 updates and **1,421,459,200 training examples**, including 43,974,400 puzzle examples. These counts include repeat appearances of the same position.
+**New Big** has 46,769,811 parameters in 24 blocks with 320 channels. Over 2,828,640 updates it trained on **1,492,238,080 examples**, including 43,974,400 puzzle examples. Counts include repeated positions.
+
+[Download the previous network](https://raw.githubusercontent.com/millZach/Relay/e8ec82e1be233654671558f812e7b98f80ab9795/networks/Relay.pb.gz) · [Previous model card](networks/phase-14.json) · 1,421,459,200 training examples
 
 ## Play
 
@@ -19,9 +21,13 @@ python tools/play.py --lc0 /path/to/lc0 --smoke
 
 Use `--backend` to override the smoke test's `blas` default. Without `--smoke`, the launcher passes UCI input and output through to Lc0. The [model card](networks/model.json) gives the seed, architecture, training count and SHA-256.
 
-## What changed in Phase 14?
+## What changed in New Big?
 
-The [last 8,000 updates](results/phase-14.json) used 4,096,000 K2 game positions and 128,000 puzzles. Here is how often the network's first choice matched the recorded best move before search. The parent is the checkpoint immediately before those updates.
+New Big kept the previous architecture and trained for another 138,240 updates on 70,778,880 game positions. The [two training stages](results/new-big.json) used 75% K2 hybrid and 25% Test91, then an even mix of the two. Neither stage added puzzles. The training count alone does not establish a playing-strength gain.
+
+## Previous Phase 14 results
+
+The [last 8,000 updates of the previous release](results/phase-14.json) used 4,096,000 K2 game positions and 128,000 puzzles. Here is how often that network's first choice matched the recorded best move before search. The parent is the checkpoint immediately before those updates.
 
 | Development source | Games | Parent | Phase 14 |
 | --- | ---: | ---: | ---: |
@@ -49,6 +55,6 @@ The measure is exact first-choice agreement with each recorded target before sea
 
 - [Network and export](src/relay.py) with a residual convolutional tower, squeeze-and-excitation blocks, a legal-move policy and win/draw/loss probabilities.
 - [Training](src/trainrelay.py), [continuation](src/continue_train.py), [function-preserving expansion](src/grow.py) and [experimental paired losses](src/pairs.py).
-- [Early data manifest](data-sources/cleanvisits.json), [current weights](networks/Relay.pb.gz) and [development measurements](results/phase-14.json).
+- [Early data manifest](data-sources/cleanvisits.json), [current weights](networks/Relay.pb.gz) and [current training record](results/new-big.json).
 
 The original initialization used no pretrained chess weights. Training is supervised using search records from Leela Chess Zero contributors and puzzles from Lichess. Credit and terms are in [SOURCES.md](SOURCES.md). This is an independent project.
